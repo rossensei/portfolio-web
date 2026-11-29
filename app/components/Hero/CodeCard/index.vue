@@ -1,5 +1,5 @@
 <template>
-  <div class="w-[560px] bg-surface border border-rule rounded-lg">
+  <div class="w-full lg:w-140 bg-surface border border-rule rounded-lg">
     <div class="flex items-center justify-between px-4 py-3 border-b border-rule">
       <div class="flex items-center gap-4">
         <div class="flex items-center gap-2">
@@ -13,8 +13,8 @@
 
       <span class="text-xs text-on-ink-muted font-mono uppercase">Typescript</span>
     </div>
-    <div class="flex flex-col text-ink text-[15px] leading-[170%] font-mono border-t border-rule p-4">
-      <div v-for="(line, index) in me.split('\n')" :key="index">
+    <div class="flex flex-col text-ink text-[15px] leading-[170%] font-mono border-t border-rule p-4 overflow-x-auto">
+      <div v-for="(line, index) in me.split('\n')" :key="index" class="flex">
         <span class="inline-block text-on-ink-muted mr-4">{{ index + 1 }}</span>
         <!-- eslint-disable-next-line vue/no-v-html -->
         <span class="whitespace-pre font-mono" v-html="highlight(line)" />
