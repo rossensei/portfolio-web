@@ -1,18 +1,18 @@
 <template>
-  <section id="projects" class="py-[96px] h-full border-t border-rule">
-    <div class="max-w-[1340px] w-full mx-auto">
-      <div class="flex items-center justify-between mb-12">
+  <section id="projects" class="py-24 h-full border-t border-rule">
+    <div class="max-w-335 w-full mx-auto px-6">
+      <div class="flex flex-wrap items-center justify-between gap-6 mb-12">
         <div>
           <span class="text-[13px] text-accent font-mono uppercase">B — Selected work</span>
-          <h2 class="mt-2 text-[56px] text-ink font-medium leading-[1.05] tracking-[-.03em]">Two websites, in detail.</h2>
+          <h2 class="mt-2 text-heading-secondary text-ink font-medium leading-[1.05] tracking-[-.03em]">Two websites, in detail.</h2>
         </div>
 
-        <p class="text-muted max-w-[360px]">
+        <p class="text-muted max-w-90">
           Two company websites I built as a developer, with the stack I used and their Lighthouse scores.
         </p>
       </div>
 
-      <div class="grid grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <ProjectsProjectCard
           v-for="project in projects"
           :key="project.name"
