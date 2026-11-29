@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
 @theme {
+	--breakpoint-xs: 425px;
+
 	--text-hero: clamp(2.75rem, 1rem + 6vw, 7.5rem);
+	--text-hero-heading: clamp(44px, 10.5vw, 144px);
 
 	--font-inter: "Inter", sans-serif;
 	--font-mono: "JetBrains Mono", monospace, sans-serif;
