@@ -1,6 +1,6 @@
 <template>
   <header class="z-10 sticky top-0 w-full bg-card border-b border-rule">
-    <div class="relative h-16 w-full max-w-335 mx-auto flex items-center justify-between px-6">
+    <div class="h-16 w-full max-w-335 mx-auto flex items-center justify-between px-6">
       <div class="flex items-center gap-3">
         <span class="inline-block h-4.5 w-4.5 bg-accent" />
         <span class="font-mono text-ink text-[13px]">ROSALINO@FLORES:~$</span>
@@ -48,24 +48,37 @@
         </button>
       </div>
 
-      <div 
-        v-if="isShown"
-        class="z-20 block md:hidden absolute top-16 inset-x-0 px-6 py-4 bg-card border-y border-rule"
-      >
-        <nav>
-          <ul class="flex flex-col items-start gap-6 text-muted text-[13px] font-medium font-mono uppercase">
-            <li>
-              <a href="#projects" class="text-muted hover:text-ink transition-color duration-200 ease-in-out">Projects</a>
-            </li>
-            <li>
-              <a href="#skills" class="text-muted hover:text-ink transition-color duration-200 ease-in-out">Skills</a>
-            </li>
-            <li>
-              <a href="#contact" class="text-muted hover:text-ink transition-color duration-200 ease-in-out">Contact</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+      <!-- Overlay -->
+      <Teleport to="body">
+        <Transition name="fade">
+          <div 
+            v-if="isShown" 
+            class="z-10 fixed inset-0" 
+            @click="() => isShown = false"
+          />
+        </Transition>
+      </Teleport>
+
+      <Transition name="slide">
+        <div 
+          v-if="isShown"
+          class="z-20 block md:hidden absolute top-16 inset-x-0 px-6 py-4 bg-card border-y border-rule"
+        >
+          <nav>
+            <ul class="flex flex-col items-start gap-6 text-muted text-[13px] font-medium font-mono uppercase">
+              <li>
+                <a href="#projects" class="text-muted hover:text-ink transition-color duration-200 ease-in-out">Projects</a>
+              </li>
+              <li>
+                <a href="#skills" class="text-muted hover:text-ink transition-color duration-200 ease-in-out">Skills</a>
+              </li>
+              <li>
+                <a href="#contact" class="text-muted hover:text-ink transition-color duration-200 ease-in-out">Contact</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </Transition>
 
       <!-- <div class="flex items-center gap-2 rounded-full border border-ink px-4 py-2 font-mono">
         <span class="inline-block w-2 h-2 rounded-full bg-accent" />
@@ -84,3 +97,10 @@ const toggle = () => {
   isShown.value = !isShown.value
 }
 </script>
+
+<style scoped>
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.slide-enter-active, .slide-leave-active { transition: transform 0.25s, opacity 0.25s; }
+.slide-enter-from, .slide-leave-to { transform: translateY(-8px); opacity: 0; }
+</style>

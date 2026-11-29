@@ -32,4 +32,5 @@ html {
 body {
 	font-family: "Space Grotesk", sans-serif;
 	background-color: #10161d;
+	position: relative;
 }
