@@ -6,6 +6,8 @@
 	--text-hero: clamp(2.75rem, 1rem + 6vw, 7.5rem);
 	--text-hero-heading: clamp(44px, 10.5vw, 144px);
 	--text-heading-secondary: clamp(32px, 5vw, 56px);
+	--text-body: clamp(24px, 3vw, 32px);
+	--text-stat: clamp(40px, 6vw, 64px);
 
 	--font-inter: "Inter", sans-serif;
 	--font-mono: "JetBrains Mono", monospace, sans-serif;
