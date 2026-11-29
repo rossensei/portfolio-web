@@ -1,7 +1,7 @@
 <template>
-  <section id="contact" class="py-[96px] h-full border-t border-rule">
-    <div class="max-w-[1340px] w-full mx-auto">
-      <div class="flex items-center justify-between">
+  <section id="contact" class="py-24 h-full border-t border-rule">
+    <div class="max-w-335 w-full mx-auto px-6">
+      <div class="flex flex-wrap items-center justify-between gap-6 mb-6">
         <span class="text-[13px] text-accent font-mono uppercase">D — Contact</span>
         <p class="text-muted">
           I reply as soon as I see your message.
@@ -12,10 +12,10 @@
         <span class="block font-light text-accent">something new.</span>
       </h2>
 
-      <div class="mt-12 flex items-center justify-between">
-        <div>
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-12">
+        <div class="flex flex-wrap items-center gap-4">
           <a class="inline-block py-3.25 px-5.5 text-[15px] bg-accent text-on-accent hover:bg-ink hover:text-bg transition-colors rounded-lg" :href="`mailto:${EMAIL_ADDRESS}`">Get in touch →</a>
-          <a class="inline-block text-ink font-mono text-[clamp(14px, 2.4vw, 18px)] mt-8 ml-4" :href="`mailto:${EMAIL_ADDRESS}`">{{ EMAIL_ADDRESS }}</a>
+          <a class="inline-block text-ink font-mono text-[clamp(14px, 2.4vw, 18px)]" :href="`mailto:${EMAIL_ADDRESS}`">{{ EMAIL_ADDRESS }}</a>
         </div>
 
         <div class="flex items-center gap-6">
