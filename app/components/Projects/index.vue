@@ -26,6 +26,7 @@
 <script setup lang="ts">
 const projects: Project[] = [
   {
+    id: 1,
     name: "Vauldex Tech Website",
     description: "The company website for Vauldex Tech, built as a developer. Responsive · A11y 90+ · SEO 90+",
     stack: [
@@ -40,6 +41,7 @@ const projects: Project[] = [
     image: "vauldex-tech.png"
   },
   {
+    id: 2,
     name: "TamariBa Garage Website",
     description: "The company website for TamariBa Garage, built as a developer. Responsive · A11y 100 · SEO 90+",
     stack: [

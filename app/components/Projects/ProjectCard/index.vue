@@ -18,17 +18,17 @@
       </div>
     </div>
     <div class="flex items-center justify-between text-[13px] text-muted font-mono">
-      <span>No. 01</span>
+      <span>No. {{ formatProjectNumber(project.id) }}</span>
       <span>{{ project.year }} · {{ project.type }}</span>
     </div>
     <h3 class="text-[26px] text-ink font-medium tracking-[-.02em]">{{ project.name }}</h3>
     <p class="text-muted">{{ project.description }}</p>
-    <ul class="flex items-center gap-2 font-mono text-xs text-ink leading-normal">
+    <ul class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink leading-normal">
       <li 
         v-for="(tech, index) in project.stack"
         :key="index"
       >
-        <span class="px-2.5 py-1 border border-rule rounded-lg">{{ tech }}</span>
+        <span class="inline-block px-2.5 py-1 border border-rule rounded-lg">{{ tech }}</span>
       </li>
     </ul>
     <div class="pt-4 flex items-center justify-between text-sm border-t border-rule">
@@ -51,4 +51,6 @@ const getDomain = (url: string): string | null => {
     return null
   }
 }
+
+const formatProjectNumber = (projectNo: string | number) => String(projectNo).padStart(2, "0")
 </script>
