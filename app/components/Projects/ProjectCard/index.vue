@@ -1,6 +1,6 @@
 <template>
   <article class="flex flex-col gap-4 bg-card border border-rule rounded-lg p-6 hover:border-accent transition-color duration-200 ease-in-out">
-    <div class="rounded-lg border border-rule">
+    <div class="rounded-lg border border-rule overflow-hidden">
       <div class="flex items-center gap-1.5 border-b border-rule py-2.25 px-3">
         <i 
           v-for="n in 3"
@@ -9,7 +9,7 @@
         />
         <span class="ml-2 text-muted text-[11px] font-mono">{{ getDomain(project.url) }}</span>
       </div>
-      <div class="relative h-75 w-full overflow-hidden">
+      <div class="relative h-75 w-full">
         <NuxtImg 
           class="object-cover w-full h-full"
           :src="`/images/${project.image}`" 
