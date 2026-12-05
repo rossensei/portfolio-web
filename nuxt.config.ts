@@ -12,7 +12,8 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/fonts',
     '@nuxt/eslint',
-    '@nuxt/image'
+    '@nuxt/image',
+    '@nuxtjs/color-mode'
   ],
   css: ['~/assets/css/main.css'],
   eslint: {
@@ -20,5 +21,21 @@ export default defineNuxtConfig({
   },
   image: {
     format: ['webp']
+  },
+  colorMode: {
+    classSuffix: '',
+    preference: 'system',
+    fallback: 'light'
+  },
+
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+      ],
+      // meta: [{ property: 'og:image', content: 'https://yourdomain.com/og-image.png' }]
+    }
   }
 })
