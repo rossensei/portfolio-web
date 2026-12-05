@@ -1,8 +1,9 @@
 <template>
-  <section class="relative py-24 h-full">
-    <img src="~/assets/grid-backdrop.svg" alt="Grid Backdrop" class="-z-10 absolute inset-0 w-full h-full object-cover">
+  <section class="relative py-24 h-full overflow-hidden">
+    <div class="z-0 absolute inset-0 bg-grid mask-fade" />
+    <HeroAccentGlow class="z-10 absolute top-0 left-[80%] -translate-x-1/2 -translate-y-1/2 w-[clamp(280px,70vw,840px)] h-auto" />
 
-    <div class="max-w-335 w-full mx-auto px-6">
+    <div class="relative z-10 max-w-335 w-full mx-auto px-6">
       <div class="flex items-center justify-between">
         <span class="uppercase text-[13px] text-accent font-medium">A - About</span>
         <span class="uppercase text-xs text-muted tracking-wide">Last commit &centerdot; 2 days ago</span>
@@ -25,9 +26,3 @@
     </div>
   </section>
 </template>
-
-<script setup lang="ts">
-// const codeCardLines = [
-//   "export "
-// ]
-</script>
