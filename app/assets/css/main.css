@@ -1,6 +1,39 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+:root {
+	--ink: #10161D;
+	--rule: #D8DEE5;
+	--muted: #5B6673;
+	--accent: #0A7A4B;
+	--on-accent: #FFFFFF;
+	--on-ink: #7d8896;
+	--on-ink-muted: #7d8896;
+	--card: #F6F8FA;
+	--surface: #ffffff;
+	--bg: #F6F8FA;
+	
+	/* Grid background */
+	--grid-line: rgb(0 0 0 / 0.06);
+  --grid-size: 60px;
+}
+
+.dark {
+	--ink: #e6edf3;
+	--rule: #232c36;
+	--muted: #7d8896;
+	--accent: #3ddc97;
+	--on-accent: #06281a;
+	--on-ink: #e6edf3;
+	--on-ink-muted: #7d8896;
+	--card: #10161d;
+	--surface: #0f151c;
+	--bg: #0b0f14;
+
+	--grid-line: rgb(255 255 255 / 0.07);
+}
+
+@theme inline {
 	--breakpoint-xs: 425px;
 
 	--text-hero: clamp(2.75rem, 1rem + 6vw, 7.5rem);
@@ -13,16 +46,27 @@
 	--font-mono: "JetBrains Mono", monospace, sans-serif;
 	--font-space-grotesk: "Space Grotesk", sans-serif;
 
-	--color-ink: #e6edf3;
-	--color-rule: #232c36;
-	--color-muted: #7d8896;
-	--color-accent: #3ddc97;
-	--color-on-accent: #06281a;
-	--color-on-ink: #e6edf3;
-	--color-on-ink-muted: #7d8896;
-	--color-card: #10161d;
-	--color-surface: #0f151c;
-	--color-bg: #0b0f14;
+	--color-ink: var(--ink);
+	--color-rule: var(--rule);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-on-accent: var(--on-accent);
+	--color-on-ink: var(--on-ink);
+	--color-on-ink-muted: var(--on-ink-muted);
+	--color-card: var(--card);
+	--color-surface: var(--surface);
+	--color-bg: var(--bg);
+}
+
+@utility bg-grid {
+	background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+@utility mask-fade {
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
 html {
@@ -31,6 +75,6 @@ html {
 
 body {
 	font-family: "Space Grotesk", sans-serif;
-	background-color: #10161d;
 	position: relative;
+	@apply bg-card;
 }

@@ -1,5 +1,5 @@
 <template>
-  <header class="z-10 sticky top-0 w-full bg-card border-b border-rule">
+  <header class="z-50 sticky top-0 w-full bg-card border-b border-rule">
     <div class="h-16 w-full max-w-335 mx-auto flex items-center justify-between px-6">
       <div class="flex items-center gap-3">
         <span class="inline-block h-4.5 w-4.5 bg-accent" />
@@ -26,6 +26,7 @@
           type="button" 
           class="h-9.5 w-9.5 grid place-items-center text-ink border border-rule hover:border-accent rounded-lg cursor-pointer transition-colors"
           aria-label="Switch to light mode"
+          @click="toggleDarkMode"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-sun">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -91,10 +92,15 @@
 </template>
 
 <script setup lang="ts">
+const colorMode = useColorMode()
 const isShown = ref(false)
 
 const toggle = () => {
   isShown.value = !isShown.value
+}
+
+const toggleDarkMode = () => {
+  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
 }
 </script>
 
